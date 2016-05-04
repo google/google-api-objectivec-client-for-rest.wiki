@@ -1,8 +1,9 @@
 If you need to build the generator, the simplest way is to directly pull the code:
 
 ```shell
-$ git clone --recursive https://github.com/google/google-api-objectivec-client-for-rest.git
-$ cd google-api-objectivec-client-for-rest/Source/Tools/ServiceGenerator/
+$ git clone --recursive \
+    https://github.com/google/google-api-objectivec-client-for-rest.git
+$ cd google-api-objectivec-client-for-rest/Source/Tools/ServiceGenerator
 $ xcodebuild -project ServiceGenerator.xcodeproj -alltargets \
     -configuration Release build
 ```
