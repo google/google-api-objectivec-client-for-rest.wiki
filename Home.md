@@ -20,7 +20,7 @@ APIs. The framework handles
 ### Requirements ###
 
 The Google APIs Objective-C Client Library for REST APIs requires iOS 7 or later,
-or OS X 10.10 or later.
+or OS X 10.9 or later.
 
 ### Example Applications ###
 
@@ -130,7 +130,7 @@ indexed access to items via subscripts. `GTLRCollectionObject` also supports
 protocol, as shown in the next code snippet.
 
 Each request to the server is a **query**. Server interactions in the library
-are handled by **service objects**.  A single transaction with a service is
+are handled by a **service object**.  A single transaction with a service is
 tracked with a **service ticket**.
 
 For example, here is how to use the API library to fetch a list of items in
@@ -247,8 +247,8 @@ been canceled.
 ### Services and Tickets ###
 
 Service objects maintain cookies and track other persistent data across queries.
-Typically, an application will create a single instance of a service object to
-use for executing all queries.
+Typically, an application will create and retain a single instance of a service
+object to use for executing all queries.
 
 The service object makes a copy of each query for execution, so changes to a
 query object made after calling `executeQuery:` will not affect the request.
@@ -260,7 +260,7 @@ number of queries may be executed either concurrently or sequentially,
 subject to rate limits shown in the
 [Developer Console](https://console.developers.google.com/). Additional
 information about threading support is listed below in the section on
-Performance Optimizations.
+performance optimizations.
 
 A new ticket is created each time a query is executed by the service. When a
 ticket is created, many of the ticket properties, such as retry settings and
@@ -393,7 +393,7 @@ account:
                           GTLRDrive_File *folderItem,
                           NSError *callbackError) {
     // Callback
-    if (error == nil) {
+    if (callbackError == nil) {
       // Succeeded.
     }
   }];
@@ -424,13 +424,12 @@ Here is an example of uploading a file to the user’s Google Drive account.
     [GTLRDriveQuery_FilesCreate queryWithObject:newFile
                                uploadParameters:uploadParameters];
 
-
   GTLRServiceTicket *uploadTicket =
     [service executeQuery:query
         completionHandler:^(GTLRServiceTicket *callbackTicket,
                             GTLRDrive_File *uploadedFile,
                             NSError *callbackError) {
-    if (error == nil) {
+    if (callbackError == nil) {
       // Succeeded
     }
   }];
@@ -526,8 +525,8 @@ NSURLRequest *downloadRequest = [service requestForQuery:query];
 GTMSessionFetcher *fetcher =
   [service.fetcherService fetcherWithRequest:downloadRequest];
 
-[fetcher beginFetchWithCompletionHandler:^(NSData *data, NSError *error) {
-  if (error == nil) {
+[fetcher beginFetchWithCompletionHandler:^(NSData *data, NSError *fetchError) {
+  if (fetchError == nil) {
     // Download succeeded.
   }
 }];
@@ -623,8 +622,8 @@ for all queries, and individual completion blocks for each query.
 Typically, it is easier to use individual query completion blocks for
 unrelated methods (such as requesting a variety of different attributes
 of a single item), and the unified completion handler for batches of
-related methods (such as requesting the same attributes of a list of
-the same class of items).
+related methods (such as requesting the same attributes of an array of
+one class of item).
 
 Both types of callbacks may be used. The individual query completion
 blocks are always called before the completion handler for the batch
@@ -711,8 +710,7 @@ unique `requestID`s.
 Typically, applications will execute queries on the main thread, and the query
 completion handler will be called back on the main thread.
 
-To have callbacks performed on a different queue than the query was executed
-on, specify a dispatch queue for the service’s `callbackQueue` property.
+To have callbacks performed on a different queue than the main queue, specify a dispatch queue for the service’s `callbackQueue` property.
 
 ## Convenience Features ##
 
@@ -742,7 +740,7 @@ notifications `kGTLRServiceTicketStartedNotification` and
 `NSKeyedArchiver` and deserialized with `NSKeyedUnarchiver`. The
 object’s `userProperties` dictionary is not encoded into the archive.
 
-Other ways to serialize.
+#### Other Ways to Serialize ####
 
 A `GTLRObject` has an underlying NSDictionary accessible through its
 `JSON` property. The dictionary may be saved as a property list using
