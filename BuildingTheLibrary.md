@@ -1,8 +1,7 @@
 # Adding the Google APIs Objective-C Client Library for REST to a Project #
 
-The Google APIs Objective-C Client Library includes core classes needed for any
-service and then service-specific classes, such as for Calendar and Drive, are
-provided in separate folders.
+The Google APIs Objective-C Client Library includes the core library classes, along
+with service-specific classes, such as for Google Calendar and Google Drive.
 
 The core classes are provided as a built framework, suitable for inclusion in an
 application bundle's Frameworks folder.
@@ -10,24 +9,26 @@ application bundle's Frameworks folder.
 Alternatively, all of the library's sources may also be compiled directly into a
 Mac or an iOS application.
 
-Service-specific classes, such as for Calendar and Drive, are provided in
-separate folders. They are not compiled into the library or framework with the
-core classes, so the needed service classes should should be dragged into the
-application project.
+Service-specific classes are provided in a separate folder for each service API.
+They are not compiled into the library or framework with the core classes, so the
+needed service class files should should be dragged into the application project.
 
 **Use one of the following three approaches** to add the library to your
 project.
 
 ## CocoaPods ###
 
-If you are using CocoaPods, just use the pod provided, `GoogleAPIClientForREST`. The
-`Core` subspec includes the common parts of the library; and there is a subspec
-for each service provided. Depend on the service supspec(s) needed and
-everything else should come along. See the
-[podspec file](https://github.com/google/google-api-objectivec-client-for-rest/blob/master/GoogleAPIClientForREST.podspec)
+If you are building from CocoaPods, just use the pod provided, `GoogleAPIClientForREST`. 
+
+The `Core` subspec includes the common parts of the library. There is also a subspec
+for each service API provided, such as Calendar and Drive. 
+Your project can just depend on one or more service subspecs, and the core library files will
+be built as well.
+
+See the [podspec file](https://github.com/google/google-api-objectivec-client-for-rest/blob/master/GoogleAPIClientForREST.podspec)
 for the subspec names.
 
-## Linking to the Framework (iOS or OS X) ##
+## Linking to the Framework ##
 
 To add the framework to an Xcode project, drag `GTLR.framework` to the project's
 Linked Frameworks source group, then drag the GTLR framework from the Linked
@@ -40,13 +41,13 @@ application, such as Calendar or Books, directly into your project.
 For both debug and release builds of your application, add this define to your
 project file:
 
-> `-DGTL_BUILT_AS_FRAMEWORK=1`
+> `-DGTLR_USE_FRAMEWORK_IMPORTS=1`
 
 Application classes using the library should include the header for each
 specific service, such as
 
 ```Objective-C
-#import "GTLCalendar.h"
+#import "GTLRCalendar.h"
 ```
 
 To facilitate debugging, you may choose to include the GTLR.xcodeproj project
@@ -65,12 +66,14 @@ application will need to link to `Security.framework` and
 `SystemConfiguration.framework`, as well as include the OAuth 2 controller's
 `xib`.
 
-## Compiling the Source Files Directly into a Mac or iOS Application ##
+## Compiling the Source Files Directly into an Application ##
 
 Rather than link to the GTLR framework, you can compile the GTLR library sources
-directly into your own project. To do this, find the library's
-`GTLRCommon_Sources.m` and `GTLRCommon_Networking.m` files, and drag the files
-into your project's window.
+directly into your own project. 
+
+To do this, find the library's
+`GTLRCommon_Sources.m`, `Deps/GTLRNetworking_Sources.m`, and `Deps/GTLROAuth2_Sources.m` files,
+and drag the files into your project's window.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
