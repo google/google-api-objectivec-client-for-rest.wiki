@@ -60,9 +60,13 @@ Previously, date-time objects included a time zone that was non-standard for RFC
 * Automatic page accumulation (`shouldFetchNextPages`) and `NSFastEnumeration` now work with many more kinds of collection responses.
 * The library headers and all generated interfaces now provide documentation with extensive Doxygen markup.
 
-## `GTLCollectionObject` Changes
+## `GTLRObject` Changes
 
-As mentioned above, there is expanded support for `NSFastEnumeration` on more objects.  As a result, we drop some apis that used to be on `GTLCollectionObject`:
+To clarify the difference between things within the JSON and _User Properties_, `- (void)setProperty:(id)obj forKey:(NSString *)key;` and `- (id)propertyForKey:(NSString *)key;` were removed and replaced with a single `@property(nonatomic, strong) NSDictionary *userProperties;`.
+
+## `GTLRCollectionObject` Changes
+
+As mentioned above, there is expanded support for `NSFastEnumeration` on more objects.  As a result, we drop some apis that used to be on `GTLRCollectionObject`:
 
 * `- (id)itemAtIndex:(NSUInteger)idx;` has been removed, but the objects still support index subscripting (`object[idx]`).
 
