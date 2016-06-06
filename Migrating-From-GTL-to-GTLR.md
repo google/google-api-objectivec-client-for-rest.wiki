@@ -59,3 +59,18 @@ Previously, date-time objects included a time zone that was non-standard for RFC
 * Supports single-fetch upload of small files (in addition to chunked upload of large files) with the property `shouldUploadWithSingleRequest`.
 * Automatic page accumulation (`shouldFetchNextPages`) and `NSFastEnumeration` now work with many more kinds of collection responses.
 * The library headers and all generated interfaces now provide documentation with extensive Doxygen markup.
+
+## `GTLCollectionObject` Changes
+
+As mentioned above, there is expanded support for `NSFastEnumeration` on more objects.  As a result, we drop some apis that used to be on `GTLCollectionObject`:
+
+* `- (id)itemAtIndex:(NSUInteger)idx;` has been removed, but the objects still support index subscripting (`object[idx]`).
+
+* The requirement that the objects within the collection had an `identifier` property meant there were a lot of objects we couldn't support `NSFastEnumeration` on, so the two apis that caused that requirement were removed: `- (id)itemForIdentifier:(NSString *)key;` and `- (void)resetIdentifierMap;`.  If you need that functionality, you can loop over the collection inspecting the identifier yourself.
+  ```Objective-C
+  for (GTLR_SOMETHING *item in object) {
+    if ([identifier isEqual:item.identifier]) {
+      // Found the identifier!
+    }
+  }
+  ```
