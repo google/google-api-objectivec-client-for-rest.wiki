@@ -45,8 +45,8 @@ obtained from the [Developer Console](https://console.developers.google.com/).
 
 ### Adding the Library to a Project ###
 
-BuildingTheLibrary TODO(link) explains how to add the library to a Mac or iPhone
-application project.
+[BuildingTheLibrary](https://github.com/google/google-api-objectivec-client-for-rest/wiki/BuildingTheLibrary)
+explains how to add the library to a Mac or iPhone application project.
 
 ### Subsidiary Libraries ###
 
