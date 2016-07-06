@@ -11,8 +11,9 @@ $ xcodebuild -project ServiceGenerator.xcodeproj -alltargets \
 With Xcode's default preferences, that will create a `build` directory next to the project file;
 and you will find the built generator as `build/Release/ServiceGenerator`.
 
-NOTE: If you are using GTLR from CocoaPods, you likely will want to pass `--gtlrFrameworkName` `GTLR`
-when generating a custom service so the generated sources will `#import` the GTLR headers as
+_NOTE:_ If you are using GTLR from CocoaPods, you likely will want to use the command line
+option: `--gtlrFrameworkName` `GTLR` when generating a custom service so the generated
+sources will `#import` the GTLR headers as
 framework imports matching the CocoaPod.
 
 For information on the options, invoke the generator with `--help`:
