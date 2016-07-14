@@ -551,6 +551,13 @@ the collection, use this request:
 query.fields = @"items(id,author/email,kind),kind,nextPageToken";
 ```
 
+_Note:_ The above is just an example, the exact value you need will depend on
+the api/method you are using and what fields you want included in the reply.
+`GTLRObject` provides a
+[`fieldsDescription`](https://github.com/google/google-api-objectivec-client-for-rest/blob/cf920eebf97ed5d8c5a8a1f5f4941087366737c2/Source/Objects/GTLRObject.h#L188-L197)
+method which returns a string describing all of the fields in an object.  The string may
+be useful as a starting point when making a query to request specific fields.
+
 The library may use the `kind` fields of responses to choose the proper object
 classes, so requests for partial responses should _always_ include the `kind`
 fields for both items and collections, as shown above. Otherwise, the library
@@ -563,12 +570,8 @@ API documentation should specify if a `nextPageToken` field is returned with
 collection responses.
 
 Refer to the
-[documentation](http://code.google.com/apis/calendar/v3/performance.html#partial)
+[documentation](https://developers.google.com/google-apps/tasks/performance?csw=1#partial)
 for details on the fields parameter.
-
-`GTLRObject` provides a `fieldsDescription` method which returns a string
-describing all of the fields in an object.  The string may be useful as a
-starting point when making a query to request specific fields.
 
 ### Partial Updates ###
 
