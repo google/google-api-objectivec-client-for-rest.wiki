@@ -555,8 +555,9 @@ _Note:_ The above is just an example, the exact value you need will depend on
 the api/method you are using and what fields you want included in the reply.
 `GTLRObject` provides a
 [`fieldsDescription`](https://github.com/google/google-api-objectivec-client-for-rest/blob/cf920eebf97ed5d8c5a8a1f5f4941087366737c2/Source/Objects/GTLRObject.h#L188-L197)
-method which returns a string describing all of the fields in an object.  The string may
-be useful as a starting point when making a query to request specific fields.
+method which returns a string describing all of the set fields in an object.  The string may
+be useful as a starting point when making a query to request specific fields.  You'll
+want to use it on the root object from a query to get the full hierarchy.
 
 The library may use the `kind` fields of responses to choose the proper object
 classes, so requests for partial responses should _always_ include the `kind`
