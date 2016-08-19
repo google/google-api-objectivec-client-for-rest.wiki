@@ -48,7 +48,7 @@ application, such as Calendar or Books, directly into your project.
 For both debug and release builds of your application, add this define to your
 project file:
 
-> Other C Flags: `-DGTLR_USE_FRAMEWORK_IMPORTS=1`
+> Other C Flags: `-DGTLR_BUILT_AS_FRAMEWORK=1`
 
 Application classes using the library should include the header for each
 specific service, such as
