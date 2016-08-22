@@ -48,7 +48,7 @@ application, such as Calendar or Books, directly into your project.
 For both debug and release builds of your application, add this define to your
 project file:
 
-> Other C Flags: `-DGTLR_BUILT_AS_FRAMEWORK=1`
+> Preprocessor Macros: `GTLR_BUILT_AS_FRAMEWORK=1`
 
 Application classes using the library should include the header for each
 specific service, such as
@@ -101,12 +101,12 @@ specific service, such as
 For just the Debug configuration of your project, add this compiler definition
 to ensure that the library's debug-only code is included:
 
-> Other C Flags: `-DDEBUG=1`
+> Preprocessor Macros: `DEBUG=1`
 
-Or, if the Other C Flags setting is not available in your target's build
+Or, if the Preprocessor Macros setting is not available in your target's build
 options, set the equivalent user-defined setting:
 
-> `OTHER_CFLAGS=-DDEBUG=1`
+> `GCC_PREPROCESSOR_DEFINITIONS =-DDEBUG=1`
 
 **_Note:_** To support the OAuth 2 sign-in classes in the library, your
 application will need to link to `Security.framework` and
