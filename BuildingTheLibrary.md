@@ -38,9 +38,9 @@ their site for full information this.
 ## Linking to the Framework ##
 
 To add the framework to an Xcode project, drag `GTLR.framework` to the project's
-Linked Frameworks source group, then drag the GTLR framework from the Linked
-Frameworks group folder to the Link Binary With Library phase inside of the
-application target.
+Linked Frameworks source group, then add the GTLR framework from the _Linked
+Frameworks and Libraries_ and _Embedded Binaries_ phases inside of the application
+target.
 
 Drag the folder with the class files for the services needed by your
 application, such as Calendar or Books, directly into your project.
