@@ -3,7 +3,7 @@
 Google APIs allow client software to access and manipulate data hosted by Google services.
 
 The Google APIs Objective-C Client Library for REST APIs is a Cocoa framework that enables
-developers for OS X and iOS to easily write native applications using Google's JSON REST
+developers for macOS and iOS to easily write native applications using Google's JSON REST
 APIs. The framework handles
 
   * JSON parsing and generation
@@ -20,7 +20,7 @@ APIs. The framework handles
 ### Requirements ###
 
 The Google APIs Objective-C Client Library for REST APIs requires iOS 7 or later,
-or OS X 10.9 or later.
+or macOS 10.9 or later.
 
 ### Example Applications ###
 
@@ -30,7 +30,7 @@ simple browsers for the data classes for each service. The WindowController
 source files of the samples were written with typical Cocoa idioms to serve as
 quick introductions to use of the APIs.
 
-The example applications run on OS X, but the library does not provide any user
+The example applications run on macOS, but the library does not provide any user
 interface support apart from authentication, so use of the library APIs is the
 same for Mac and iOS applications.
 
@@ -55,7 +55,7 @@ The Google APIs Library for Objective-C for REST uses the prefix `GTLR`.
 The library incorporates other Google libraries with the `GTM` prefix. Those
 provide http handling
 ([gtm-session-fetcher](https://github.com/google/gtm-session-fetcher)) and OAuth 2
-authentication ([gtm-oauth2](https://github.com/google/gtm-oauth2)).
+authentication ([GTMAppAuth](https://github.com/google/GTMAppAuth)).
 
 All external libraries needed as listed as git submodules (in the `Deps` directory).
 You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client.git`.
@@ -69,8 +69,8 @@ provided via mobile phone. Authentication is required for access to non-public
 data.
 
 Google APIs rely on OAuth 2 for user sign-in. The library includes the
-[GTM OAuth 2 controllers](https://github.com/google/gtm-oauth2) for iOS and
-OS X to handle the sign-in sequence. A `GTMOAuth2Authentication` object
+[GTMAppAuth](https://github.com/google/GTMAppAuth) for iOS and
+macOS to handle the sign-in sequence. A `GTMOAuth2Authentication` object
 encapsulates the resulting access tokens.
 
 **Authorization** is the use of access tokens to allow specific requests.
@@ -82,8 +82,8 @@ Be sure to read the introduction wiki page for
 support to your project is likely to require more effort than is using the API
 client library.
 
-**Note:** The [GTM OAuth 2 controllers](https://github.com/google/gtm-oauth2)
-support signing in from within a Mac or iOS app. Alternatively, iOS apps may
+**Note:** The [GTMAppAuth](https://github.com/google/GTMAppAuth)
+support signing in from within a macOS or iOS app. Alternatively, iOS apps may
 offer sign-in to Google services using the
 [Google Sign-In](https://developers.google.com/identity/sign-in/ios) library.
 
@@ -727,7 +727,7 @@ media files, or for performing an API request without using the service’s
 
 Requests that retrieve user data require authorization. The `GTMSessionFetcher`
 authorizer property handles authorization for requests fetched with the
-fetcher. Alternatively, a GTMOAuth2 authorization object can authorize a
+fetcher. Alternatively, a GTMAppAuth authorizer object can authorize a
 plain NSMutableURLRequest.
 
 ### Query Execution Notifications ###
