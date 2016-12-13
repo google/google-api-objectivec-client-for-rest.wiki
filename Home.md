@@ -34,10 +34,9 @@ The example applications run on macOS, but the library does not provide any user
 interface support apart from authentication, so use of the library APIs is the
 same for Mac and iOS applications.
 
-In order to use the example applications that require authentication, you must
-create **client ID** string for an **iOS application** using the
-[Developer Console](https://console.developers.google.com/), as explained in the
-[OAuth 2 controller documentation](https://github.com/google/gtm-oauth2/wiki).
+In order to use the example applications that require authentication, you can
+follow the same steps as for the
+[GTMAppAuth Examples](https://github.com/google/GTMAppAuth/blob/master/Example-macOS/README.md)
 The **client secret** can be blank/nil.
 
 Google APIs which do not require authentication may require an **API key**, also
@@ -70,17 +69,12 @@ data.
 
 Google APIs rely on OAuth 2 for user sign-in. The library includes the
 [GTMAppAuth](https://github.com/google/GTMAppAuth) for iOS and
-macOS to handle the sign-in sequence. A `GTMOAuth2Authentication` object
+macOS to handle the sign-in sequence. A `GTMAppAuthFetcherAuthorization` object
 encapsulates the resulting access tokens.
 
 **Authorization** is the use of access tokens to allow specific requests.
 Applications pass the OAuth 2 authorization object to a service class's
 `setAuthorizer:` method to authorize queries.
-
-Be sure to read the introduction wiki page for
-[gtm-oauth2](https://github.com/google/gtm-oauth2), as adding authentication
-support to your project is likely to require more effort than is using the API
-client library.
 
 **Note:** The [GTMAppAuth](https://github.com/google/GTMAppAuth)
 support signing in from within a macOS or iOS app. Alternatively, iOS apps may
