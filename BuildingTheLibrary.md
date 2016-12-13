@@ -30,10 +30,13 @@ for the subspec names.
 
 The `GoogleAPIClientForREST` podspec does _not_ include a dependency on any
 authentication support, if you plan on using an api that also needs authentication,
-you'll either want to use [GTM OAuth2](https://github.com/google/gtm-oauth2) by
-depending on `GTMOAuth2` also, or you can use something else like the
+you'll either want to use [GTMAppAuth](https://github.com/google/GTMAppAuth) by
+depending on `GTMAppAuth` also, or you can use something else like the
 [Google Sign-In SDK](https://developers.google.com/identity/sign-in/ios/); see
 their site for full information this.
+
+*NOTE:* The `Oauth2` subspec in the pod is *NOT* needed for authentication, that is
+for talking to that service directly. You just need something like `GTMAppAuth`.
 
 ## Linking to the Framework ##
 
@@ -70,8 +73,7 @@ in Xcode's Debugging preferences.
 
 **_Note:_** To support the OAuth 2 sign-in classes in the library, your
 application will need to link to `Security.framework` and
-`SystemConfiguration.framework`, as well as include the OAuth 2 controller's
-`xib`.
+`SystemConfiguration.framework`.
 
 ## Compiling the Source Files Directly into an Application ##
 
@@ -79,13 +81,12 @@ Rather than link to the GTLR framework, you can compile the GTLR library sources
 directly into your own project. 
 
 To do this, find the library's
-`GTLRCommon_Sources.m`, `Deps/GTLRNetworking_Sources.m`, and `Deps/GTLROAuth2_Sources.m` files,
+`GTLRCommon_Sources.m`, `Deps/GTLRNetworking_Sources.m`, and _to be filled in_  files,
 and drag the files into your project's window.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
-`Deps/gtm-session-fetcher/Source`, `Deps/gtm-oauth2/Source`,
-`Deps/gtm-oauth2/Source/Touch` (or `Deps/gtm-oauth2/Source/Mac`).
+`Deps/gtm-session-fetcher/Source`, _to be filled in_.
 
 Also add to your project the sources files for the services needed by your
 application, such as Calendar or Books. From the generated files folder, drag
@@ -110,17 +111,4 @@ options, set the equivalent user-defined setting:
 
 **_Note:_** To support the OAuth 2 sign-in classes in the library, your
 application will need to link to `Security.framework` and
-`SystemConfiguration.framework`, as well as include the OAuth 2 controller's
-`xib`.
-
-
-### ARC Compatibility ###
-
-When the library source files are compiled directly into a project that has ARC
-enabled, then ARC must be disabled specifically for only GTMOAuth2 source files.
-
-**To disable ARC for source files in Xcode**, select the project and the
-target in Xcode. Under the target "Build Phases" tab, expand the Compile Sources
-build phase, select the library source files in the left column (Name), then
-press Enter to open an edit field, and enter `-fno-objc-arc` into the right
-column (Compiler Flags).
+`SystemConfiguration.framework`.
