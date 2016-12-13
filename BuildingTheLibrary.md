@@ -72,8 +72,8 @@ turn off the
 in Xcode's Debugging preferences.
 
 **_Note:_** To support the OAuth 2 sign-in classes in the library, your
-application will need to link to `Security.framework` and
-`SystemConfiguration.framework`.
+application will need to link to `Security.framework`,
+`SystemConfiguration.framework`, and `SafariServices.framework`.
 
 ## Compiling the Source Files Directly into an Application ##
 
@@ -81,12 +81,14 @@ Rather than link to the GTLR framework, you can compile the GTLR library sources
 directly into your own project. 
 
 To do this, find the library's
-`GTLRCommon_Sources.m`, `Deps/GTLRNetworking_Sources.m`, and _to be filled in_  files,
-and drag the files into your project's window.
+`GTLRCommon_Sources.m` and `Deps/GTLRNetworking_Sources.m` and drag the files
+into your project's window. For OAuth2 support you will need all the `*.m`
+files from both `Deps/AppAuth/Source` and `Deps/GTMAppAuth/Source`.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
-`Deps/gtm-session-fetcher/Source`, _to be filled in_.
+`Deps/gtm-session-fetcher/Source`.  For OAuth2 you'll need some of the sub
+directories of both `Deps/AppAuth/Source` and `Deps/GTMAppAuth/Source`
 
 Also add to your project the sources files for the services needed by your
 application, such as Calendar or Books. From the generated files folder, drag
