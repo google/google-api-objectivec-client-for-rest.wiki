@@ -114,3 +114,19 @@ options, set the equivalent user-defined setting:
 **_Note:_** To support the OAuth 2 sign-in classes in the library, your
 application will need to link to `Security.framework` and
 `SystemConfiguration.framework`.
+
+## Using a Swift Bridging Header ##
+
+When Xcode compiles a bridging header, it _silently_ drops all properties for
+types that were only forward declared.  This commonly comes up for the
+`authorizer` property on `GTLRService`.  To have these properties work via
+the bridging header, you need to ensure you `#import` the gtm-session-fetcher
+headers also, i.e. -
+
+```Objective-C
+#import <GTMSessionFetcher/GTMSessionFetcher.h>		
+#import <GTMSessionFetcher/GTMSessionFetcherService.h>
+```
+
+> NOTE: The exact import syntax will depend on which method you used to integrate
+> the library.  CocoaPods will likely be the above, other methods might be different.
