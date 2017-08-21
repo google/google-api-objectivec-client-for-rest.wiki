@@ -776,12 +776,12 @@ if (data) {
                                                format:NULL
                                                 error:&error];
   if (dict) {
-    GTLRCalendarQuery_EventsList *eventsList =
-      [GTLRCalendarQuery_EventsList objectWithJSON:dict];
+    GTLRCalendar_Events *eventsList =
+      [GTLRCalendar_Events objectWithJSON:dict];
     // or
-    GTLRCalendarQuery_EventsList *eventsList2 =
-      [GTLRCalendarQuery_EventsList objectWithJSON:dict
-                               objectClassResolver:calendarService.objectClassResolver];
+    GTLRCalendar_Events *eventsList2 =
+      [GTLRCalendar_Events objectWithJSON:dict
+                      objectClassResolver:calendarService.objectClassResolver];
   }
 }
 ```
