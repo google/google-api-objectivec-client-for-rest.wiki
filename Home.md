@@ -762,7 +762,7 @@ if (data) {
 
 An object's JSON can also be expressed as a string with the `JSONString` method.
 
-The object may later be recreated with the class method `+objectWithJSON:` The
+The object may later be recreated with the class methods `+objectWithJSON:` or `+objectWithJSON:objectClassResolver:`. The
 JSON dictionary should be constructed with mutable containers:
 
 ```Objective-C
@@ -778,9 +778,15 @@ if (data) {
   if (dict) {
     GTLRCalendarQuery_EventsList *eventsList =
       [GTLRCalendarQuery_EventsList objectWithJSON:dict];
+    // or
+    GTLRCalendarQuery_EventsList *eventsList2 =
+      [GTLRCalendarQuery_EventsList objectWithJSON:dict
+                               objectClassResolver:calendarService.objectClassResolver];
   }
 }
 ```
+
+The version taking an `objectClassResolver` will do a better job of finding the correct object classes to use based on the `kind` properties in the JSON.
 
 ### Adding Custom Data ###
 
