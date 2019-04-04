@@ -80,8 +80,8 @@ and also add that to your project.
 Rather than link to the GTLR framework, you can compile the GTLR library sources
 directly into your own project. 
 
-To do this, find the library's `GTLRCommon_Sources.m` drag the file into
-your project's window.
+To do this, find the library's `GTLRCommon_Sources.m` in Sources/ and drag the file
+into your project's window.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
@@ -107,6 +107,11 @@ Or, if the Preprocessor Macros setting is not available in your target's build
 options, set the equivalent user-defined setting:
 
 > `GCC_PREPROCESSOR_DEFINITIONS =-DDEBUG=1`
+
+If you don't already have them, you also need to include the GTMSessionFetcher
+sources, see their
+[directions](https://github.com/google/gtm-session-fetcher/wiki#adding-the-fetcher-to-your-project)
+on adding that.
 
 For authentication support, pick one of
 [the options](https://github.com/google/google-api-objectivec-client-for-rest/wiki#authentication-and-authorization)
