@@ -71,24 +71,21 @@ turn off the
 ["Load symbols lazily" option](http://developer.apple.com/mac/library/documentation/DeveloperTools/Conceptual/XcodeDebugging/150-Debugging_Preferences/debugging_preferences.html)
 in Xcode's Debugging preferences.
 
-**_Note:_** To support the OAuth 2 sign-in classes in the library, your
-application will need to link to `Security.framework`,
-`SystemConfiguration.framework`, and `SafariServices.framework`.
+For authentication support, pick one of
+[the options](https://github.com/google/google-api-objectivec-client-for-rest/wiki#authentication-and-authorization)
+and also add that to your project.
 
 ## Compiling the Source Files Directly into an Application ##
 
 Rather than link to the GTLR framework, you can compile the GTLR library sources
 directly into your own project. 
 
-To do this, find the library's
-`GTLRCommon_Sources.m` and `Deps/GTLRNetworking_Sources.m` and drag the files
-into your project's window. For OAuth2 support you will need all the `*.m`
-files from both `Deps/AppAuth/Source` and `Deps/GTMAppAuth/Source`.
+To do this, find the library's `GTLRCommon_Sources.m` drag the file into
+your project's window.
 
 Then add the library's source folders to the Header Search Paths entry of your
 project's build settings: `Source`, `Source/Objects`, `Source/Utilities`,
-`Deps/gtm-session-fetcher/Source`.  For OAuth2 you'll need some of the sub
-directories of both `Deps/AppAuth/Source` and `Deps/GTMAppAuth/Source`
+`Deps/gtm-session-fetcher/Source`.
 
 Also add to your project the sources files for the services needed by your
 application, such as Calendar or Books. From the generated files folder, drag
@@ -111,9 +108,9 @@ options, set the equivalent user-defined setting:
 
 > `GCC_PREPROCESSOR_DEFINITIONS =-DDEBUG=1`
 
-**_Note:_** To support the OAuth 2 sign-in classes in the library, your
-application will need to link to `Security.framework` and
-`SystemConfiguration.framework`.
+For authentication support, pick one of
+[the options](https://github.com/google/google-api-objectivec-client-for-rest/wiki#authentication-and-authorization)
+and also add that to your project.
 
 ## Using a Swift Bridging Header ##
 
