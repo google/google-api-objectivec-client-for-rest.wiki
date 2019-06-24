@@ -62,9 +62,7 @@ specific service, such as
 
 To facilitate debugging, you may choose to include the GTLR.xcodeproj project
 file either in an Xcode workspace for your application or directly in your
-application project as a cross-project reference.  The example applications show
-how to include a reference to the GTLR framework project file in an Xcode
-project.
+application project as a cross-project reference.
 
 **_Tip_**: if Xcode's debugger is ignoring breakpoints set in the framework,
 turn off the
