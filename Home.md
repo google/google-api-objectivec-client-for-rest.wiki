@@ -51,12 +51,11 @@ explains how to add the library to a Mac or iPhone application project.
 
 The Google APIs Library for Objective-C for REST uses the prefix `GTLR`.
 
-The library incorporates other Google libraries with the `GTM` prefix. Those
-provide http handling
-([gtm-session-fetcher](https://github.com/google/gtm-session-fetcher)) and OAuth 2
-authentication ([GTMAppAuth](https://github.com/google/GTMAppAuth)).
+The library incorporates one other Google libraries with a `GTM` prefix. It
+provides http handling
+([gtm-session-fetcher](https://github.com/google/gtm-session-fetcher)).
 
-All external libraries needed as listed as git submodules (in the `Deps` directory).
+The external library needed is listed as git a submodules (in the `Deps` directory).
 You can get the code and dependencies via a recursive clone: `git clone --recursive https://github.com/google/google-api-objectivec-client-for-rest.git`.
 
 
@@ -67,14 +66,13 @@ password, and possibly other data, such as captcha answers or 2-step codes
 provided via mobile phone. Authentication is required for access to non-public
 data.
 
-Google APIs rely on OAuth 2 for user sign-in. The library includes the
-[GTMAppAuth](https://github.com/google/GTMAppAuth) for iOS and
-macOS to handle the sign-in sequence. A `GTMAppAuthFetcherAuthorization` object
-encapsulates the resulting access tokens.
-
 **Authorization** is the use of access tokens to allow specific requests.
 Applications pass the OAuth 2 authorization object to a service class's
 `setAuthorizer:` method to authorize queries.
+
+Google APIs rely on OAuth 2 for user sign-in.  The `GTMSessionFetcher` provides
+an Objective-C protocol to provide this, any library that supports that protocol
+will work.
 
 **Note:** The [GTMAppAuth](https://github.com/google/GTMAppAuth)
 support signing in from within a macOS or iOS app. Alternatively, iOS apps may
