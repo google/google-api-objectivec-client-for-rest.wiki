@@ -36,7 +36,7 @@ same for Mac and iOS applications.
 
 In order to use the example applications that require authentication, you can
 follow the same steps as for the
-[GTMAppAuth Examples](https://github.com/google/GTMAppAuth/blob/master/Example-macOS/README.md)
+[GTMAppAuth Examples](https://github.com/google/GTMAppAuth/tree/master/Examples/Example-macOS)
 The **client secret** can be blank/nil.
 
 Google APIs which do not require authentication may require an **API key**, also
