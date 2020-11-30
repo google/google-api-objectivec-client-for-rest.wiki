@@ -28,6 +28,16 @@ be built as well.
 See the [podspec file](https://github.com/google/google-api-objectivec-client-for-rest/blob/master/GoogleAPIClientForREST.podspec)
 for the subspec names.
 
+For example, if you needed the _Drive_ apis, you'd just need to add:
+
+```
+pod 'GoogleAPIClientForREST/Drive'
+```
+
+To your `Podfile` and run `pod install`.
+
+If you are generating code for your own APIs, then add `pod 'GoogleAPIClientForREST/Core'` to get the supporting runtime and then manually add the generated sources to your Xcode project.
+
 The `GoogleAPIClientForREST` podspec does _not_ include a dependency on any
 authentication support, if you plan on using an api that also needs authentication,
 you'll either want to use [GTMAppAuth](https://github.com/google/GTMAppAuth) by
