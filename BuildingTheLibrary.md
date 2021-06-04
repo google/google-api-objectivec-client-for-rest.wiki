@@ -25,7 +25,7 @@ for each service API provided, such as Calendar and Drive.
 Your project can just depend on one or more service subspecs, and the core library files will
 be built as well.
 
-See the [podspec file](https://github.com/google/google-api-objectivec-client-for-rest/blob/master/GoogleAPIClientForREST.podspec)
+See the [podspec file](https://github.com/google/google-api-objectivec-client-for-rest/blob/main/GoogleAPIClientForREST.podspec)
 for the subspec names.
 
 For example, if you needed the _Drive_ apis, you'd just need to add:
